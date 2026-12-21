@@ -25,11 +25,11 @@ public class DataSourceConfig {
 
     @Bean
     public DataSource dataSource() {
-        String databaseUrl = System.getenv("DATABASE_URL");
+        String databaseUrl = System.getenv("PORTFOLIO_DATABASE_URL");
 
         if (databaseUrl == null || databaseUrl.isBlank()) {
             throw new IllegalStateException(
-                "DATABASE_URL environment variable is not set. " +
+               "PORTFOLIO_DATABASE_URL environment variable is not set. " +
                 "Please set it to your Voroa PostgreSQL connection URL."
             );
         }
