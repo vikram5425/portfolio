@@ -10,15 +10,8 @@ import java.net.URI;
 import java.net.URISyntaxException;
 
 /**
- * Configures the PostgreSQL DataSource by parsing the DATABASE_URL
- * environment variable provided by Voroa.
- *
- * Voroa provides a URL in the format:
- *   postgres://username:password@host:port/database
- *
- * This class converts it to:
- *   jdbc:postgresql://host:port/database
- * and extracts the username and password separately.
+ * Configures the PostgreSQL DataSource by parsing the
+ * PORTFOLIO_DATABASE_URL environment variable provided by Voroa.
  */
 @Configuration
 public class DataSourceConfig {
@@ -29,7 +22,7 @@ public class DataSourceConfig {
 
         if (databaseUrl == null || databaseUrl.isBlank()) {
             throw new IllegalStateException(
-               "PORTFOLIO_DATABASE_URL environment variable is not set. " +
+                "PORTFOLIO_DATABASE_URL environment variable is not set. " +
                 "Please set it to your Voroa PostgreSQL connection URL."
             );
         }
@@ -37,23 +30,29 @@ public class DataSourceConfig {
         try {
             URI uri = new URI(databaseUrl);
 
+            // Diagnostic logs (password is never printed)
+            System.out.println("DATABASE HOST: " + uri.getHost());
+            System.out.println("DATABASE PORT: " + uri.getPort());
+            System.out.println("DATABASE NAME: " + uri.getPath());
+
             String host = uri.getHost();
             int port = uri.getPort();
-            String path = uri.getPath(); // e.g., "/dbname"
-            String query = uri.getQuery(); // e.g., "sslmode=require"
+            String path = uri.getPath();
+            String query = uri.getQuery();
 
             String jdbcUrl = "jdbc:postgresql://" + host
                     + (port > 0 ? ":" + port : "")
                     + path
                     + (query != null ? "?" + query : "");
 
-            String userInfo = uri.getUserInfo(); // "username:password"
+            String userInfo = uri.getUserInfo();
             String username = "";
             String password = "";
 
             if (userInfo != null) {
                 String[] parts = userInfo.split(":", 2);
                 username = parts[0];
+
                 if (parts.length > 1) {
                     password = parts[1];
                 }
@@ -68,7 +67,7 @@ public class DataSourceConfig {
 
         } catch (URISyntaxException e) {
             throw new IllegalStateException(
-                "Invalid DATABASE_URL format: " + databaseUrl, e
+                "Invalid PORTFOLIO_DATABASE_URL format.", e
             );
         }
     }
