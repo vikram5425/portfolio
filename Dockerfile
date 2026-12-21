@@ -10,7 +10,7 @@ WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 
 ENV PORT=8080
-ENV JAVA_OPTS="-Xms32m -Xmx48m -XX:MaxMetaspaceSize=80m -Xss256k -XX:+UseSerialGC -XX:+TieredCompilation -XX:TieredStopAtLevel=1"
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=50 -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 
 EXPOSE ${PORT}
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -Dserver.port=$PORT -jar app.jar"]
