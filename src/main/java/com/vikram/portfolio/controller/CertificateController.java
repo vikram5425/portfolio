@@ -42,6 +42,8 @@ public class CertificateController {
                     cert.setDate(details.getDate());
                     cert.setCredentialUrl(details.getCredentialUrl());
                     cert.setImageUrl(details.getImageUrl());
+                    cert.setCategory(details.getCategory());
+                    cert.setCredentialId(details.getCredentialId());
                     return ResponseEntity.ok(certificateRepository.save(cert));
                 })
                 .orElse(ResponseEntity.notFound().build());

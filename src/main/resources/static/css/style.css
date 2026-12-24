@@ -1108,6 +1108,39 @@ img { max-width: 100%; display: block; }
     border-color: var(--accent-cyan);
 }
 
+.certificate-group {
+    margin-bottom: 40px;
+}
+
+.certificate-group:last-child {
+    margin-bottom: 0;
+}
+
+.certificate-group-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.certificate-id {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    margin-top: 6px;
+    word-break: break-all;
+}
+
+.certificates-footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
 /* ==========================================
    Education Section
    ========================================== */

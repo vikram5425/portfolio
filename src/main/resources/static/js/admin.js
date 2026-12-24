@@ -12,15 +12,16 @@ const API_ENDPOINTS = {
     certificates: '/api/certificates',
     education: '/api/education',
     contacts: '/api/contacts',
-    profile: '/api/profile'
+    profile: '/api/profile',
+    about: '/api/about'
 };
 
 // Field definitions for each entity
 const ENTITY_FIELDS = {
     projects: ['title', 'description', 'techStack', 'features', 'imageUrl', 'liveUrl', 'githubUrl'],
     skills: ['name', 'category', 'proficiency', 'icon'],
-    experience: ['title', 'company', 'duration', 'responsibilities', 'type'],
-    certificates: ['title', 'issuer', 'date', 'credentialUrl', 'imageUrl'],
+    experience: ['title', 'company', 'duration', 'responsibilities', 'type', 'certificateUrl'],
+    certificates: ['title', 'issuer', 'date', 'credentialUrl', 'imageUrl', 'category', 'credentialId'],
     education: ['degree', 'institution', 'cgpa', 'graduationYear', 'description']
 };
 
@@ -29,7 +30,7 @@ const TABLE_COLUMNS = {
     projects: ['title', 'techStack'],
     skills: ['name', 'category', 'proficiency'],
     experience: ['title', 'company', 'duration'],
-    certificates: ['title', 'issuer', 'date'],
+    certificates: ['title', 'category', 'issuer', 'date'],
     education: ['degree', 'institution', 'cgpa'],
     contacts: ['name', 'email', 'subject', 'message', 'createdAt']
 };
@@ -70,6 +71,7 @@ async function loadAllData() {
         await loadTableData(entity);
     }
     await loadProfile();
+    await loadAbout();
 }
 
 async function loadTableData(entity) {
@@ -303,6 +305,96 @@ async function saveProfile(event) {
         }
     } catch (error) {
         showToast('Error updating profile.', 'error');
+    }
+}
+
+// ==========================================
+// About Section (Special - Single Record Upsert)
+// ==========================================
+async function loadAbout() {
+    try {
+        const response = await fetch(API_BASE + API_ENDPOINTS.about);
+        if (response.status === 404) return;
+        if (!response.ok) {
+            console.error('Error loading about:', response.status);
+            return;
+        }
+        const about = await response.json();
+
+        document.getElementById('about-id').value = about.id || '';
+        document.getElementById('about-subtitle').value = about.subtitle || '';
+        document.getElementById('about-heading').value = about.heading || '';
+        document.getElementById('about-firstParagraph').value = about.firstParagraph || '';
+        document.getElementById('about-secondParagraph').value = about.secondParagraph || '';
+        document.getElementById('about-name').value = about.name || '';
+        document.getElementById('about-email').value = about.email || '';
+        document.getElementById('about-location').value = about.location || '';
+        document.getElementById('about-availabilityStatus').value = about.availabilityStatus || '';
+    } catch (error) {
+        console.error('Error loading about:', error);
+    }
+}
+
+async function saveAbout(event) {
+    event.preventDefault();
+
+    const saveBtn = document.getElementById('about-save-btn');
+    const data = {
+        subtitle: document.getElementById('about-subtitle').value.trim(),
+        heading: document.getElementById('about-heading').value.trim(),
+        firstParagraph: document.getElementById('about-firstParagraph').value.trim(),
+        secondParagraph: document.getElementById('about-secondParagraph').value.trim(),
+        name: document.getElementById('about-name').value.trim(),
+        email: document.getElementById('about-email').value.trim(),
+        location: document.getElementById('about-location').value.trim(),
+        availabilityStatus: document.getElementById('about-availabilityStatus').value.trim()
+    };
+
+    const requiredLabels = {
+        subtitle: 'Section Subtitle',
+        heading: 'Section Heading',
+        firstParagraph: 'First Paragraph',
+        secondParagraph: 'Second Paragraph',
+        name: 'Name',
+        email: 'Email',
+        location: 'Location',
+        availabilityStatus: 'Availability Status'
+    };
+
+    for (const [key, label] of Object.entries(requiredLabels)) {
+        if (!data[key]) {
+            showToast(`${label} is required.`, 'error');
+            return;
+        }
+    }
+
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
+        showToast('Please enter a valid email address.', 'error');
+        return;
+    }
+
+    if (saveBtn) saveBtn.disabled = true;
+
+    try {
+        // Always PUT to /api/about so backend updates the existing record (or creates it once if empty)
+        const response = await fetch(`${API_BASE}${API_ENDPOINTS.about}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const payload = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+            document.getElementById('about-id').value = payload.id || '';
+            showToast('About section updated successfully!', 'success');
+        } else {
+            showToast(payload.error || 'Failed to update About section.', 'error');
+        }
+    } catch (error) {
+        showToast(`Error updating About section: ${error.message}`, 'error');
+    } finally {
+        if (saveBtn) saveBtn.disabled = false;
     }
 }
 

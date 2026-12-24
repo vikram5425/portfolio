@@ -3,6 +3,7 @@
    ========================================== */
 
 const API_BASE = '';
+let aboutDataLoaded = false;
 
 // ==========================================
 // DOM Ready
@@ -21,8 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 async function loadPortfolioData() {
     try {
-        const [profile, projects, skills, experience, certificates, education] = await Promise.all([
+        const [profile, about, projects, skills, experience, certificates, education] = await Promise.all([
             fetchData('/api/profile'),
+            fetchData('/api/about'),
             fetchData('/api/projects'),
             fetchData('/api/skills'),
             fetchData('/api/experience'),
@@ -30,6 +32,10 @@ async function loadPortfolioData() {
             fetchData('/api/education')
         ]);
 
+        if (about) {
+            aboutDataLoaded = true;
+            renderAbout(about);
+        }
         if (profile) renderProfile(profile);
         if (projects) renderProjects(projects);
         if (skills) renderSkills(skills);
@@ -78,12 +84,14 @@ function renderProfile(profile) {
         if (el && url) el.href = url;
     });
 
-    // About section
-    const aboutName = document.getElementById('aboutName');
-    if (aboutName && profile.name) aboutName.textContent = profile.name;
+    // About section fallback (only if /api/about did not load)
+    if (!aboutDataLoaded) {
+        const aboutName = document.getElementById('aboutName');
+        if (aboutName && profile.name) aboutName.textContent = profile.name;
 
-    const aboutEmail = document.getElementById('aboutEmail');
-    if (aboutEmail && profile.email) aboutEmail.textContent = profile.email;
+        const aboutEmail = document.getElementById('aboutEmail');
+        if (aboutEmail && profile.email) aboutEmail.textContent = profile.email;
+    }
 
     // Contact section
     const contactEmail = document.getElementById('contactEmail');
@@ -102,6 +110,65 @@ function renderProfile(profile) {
     if (contactLinkedin && profile.linkedin) {
         contactLinkedin.href = profile.linkedin;
         contactLinkedin.textContent = profile.linkedin.replace('https://', '');
+    }
+}
+
+// ==========================================
+// Render About Section
+// ==========================================
+function renderAbout(about) {
+    const aboutSubtitle = document.getElementById('aboutSubtitle');
+    if (aboutSubtitle && about.subtitle) {
+        aboutSubtitle.textContent = about.subtitle;
+    }
+
+    const aboutHeading = document.getElementById('aboutHeading');
+    if (aboutHeading && about.heading) {
+        const words = about.heading.trim().split(/\s+/);
+        aboutHeading.textContent = '';
+        if (words.length > 1) {
+            const lastWord = words.pop();
+            aboutHeading.appendChild(document.createTextNode(words.join(' ') + ' '));
+            const gradientSpan = document.createElement('span');
+            gradientSpan.className = 'gradient-text';
+            gradientSpan.textContent = lastWord;
+            aboutHeading.appendChild(gradientSpan);
+        } else {
+            const gradientSpan = document.createElement('span');
+            gradientSpan.className = 'gradient-text';
+            gradientSpan.textContent = words[0];
+            aboutHeading.appendChild(gradientSpan);
+        }
+    }
+
+    const aboutBio = document.getElementById('aboutBio');
+    if (aboutBio && about.firstParagraph) {
+        aboutBio.textContent = about.firstParagraph;
+    }
+
+    const aboutGoal = document.getElementById('aboutGoal');
+    if (aboutGoal && about.secondParagraph) {
+        aboutGoal.textContent = about.secondParagraph;
+    }
+
+    const aboutName = document.getElementById('aboutName');
+    if (aboutName && about.name) {
+        aboutName.textContent = about.name;
+    }
+
+    const aboutEmail = document.getElementById('aboutEmail');
+    if (aboutEmail && about.email) {
+        aboutEmail.textContent = about.email;
+    }
+
+    const aboutLocation = document.getElementById('aboutLocation');
+    if (aboutLocation && about.location) {
+        aboutLocation.textContent = about.location;
+    }
+
+    const aboutStatus = document.getElementById('aboutStatus');
+    if (aboutStatus && about.availabilityStatus) {
+        aboutStatus.textContent = about.availabilityStatus;
     }
 }
 
@@ -229,6 +296,9 @@ function renderExperience(experiences) {
                             ${responsibilities.map(r => `<li>${r.trim()}</li>`).join('')}
                         </ul>
                     ` : ''}
+                    ${exp.certificateUrl && exp.certificateUrl !== '#' ? `
+                        <a href="${exp.certificateUrl}" class="certificate-link" target="_blank" rel="noopener noreferrer">View Certificate →</a>
+                    ` : ''}
                 </div>
             </div>
         `;
@@ -245,21 +315,61 @@ function renderCertificates(certificates) {
     if (!container) return;
 
     const issuerIcons = {
+        'AWS Training & Certification': '☁️',
+        'Oracle': '🔶',
+        'Databricks Academy': '🤖',
+        'MongoDB': '🍃',
+        'HackerRank': '💻',
+        'Intellipaat Academy': '🎓',
+        'Microsoft Learn': '🗄️',
+        'Cisco Networking Academy': '📊',
         'Cisco': '🏛️',
+        'Accenture / Forage': '💼',
         'NPTEL': '🎓',
         'Skillrack': '🏆',
         'Tech Company': '💼'
     };
 
-    container.innerHTML = certificates.map((cert, index) => `
-        <div class="certificate-card fade-in" style="transition-delay: ${index * 0.1}s">
-            <div class="certificate-icon">${issuerIcons[cert.issuer] || '📜'}</div>
-            <h3 class="certificate-title">${cert.title}</h3>
-            <p class="certificate-issuer">${cert.issuer}</p>
-            <p class="certificate-date">${cert.date}</p>
-            ${cert.credentialUrl && cert.credentialUrl !== '#' ? `
-                <a href="${cert.credentialUrl}" class="certificate-link" target="_blank">View Credential →</a>
-            ` : ''}
+    const categoryIcons = {
+        'Cloud & AI': '☁️',
+        'Backend, Databases & Core Tech': '⚙️',
+        'Internships': '💼',
+        'Other': '📜'
+    };
+
+    const groupOrder = ['Cloud & AI', 'Backend, Databases & Core Tech', 'Internships', 'Other'];
+    const grouped = {};
+
+    certificates.forEach(cert => {
+        const category = cert.category && cert.category.trim() ? cert.category.trim() : 'Other';
+        if (!grouped[category]) grouped[category] = [];
+        grouped[category].push(cert);
+    });
+
+    const orderedCategories = [
+        ...groupOrder.filter(cat => grouped[cat] && grouped[cat].length),
+        ...Object.keys(grouped).filter(cat => !groupOrder.includes(cat))
+    ];
+
+    container.innerHTML = orderedCategories.map(category => `
+        <div class="certificate-group">
+            <h3 class="certificate-group-title">
+                <span>${categoryIcons[category] || '📜'}</span> ${category}
+            </h3>
+            <div class="certificates-grid">
+                ${grouped[category].map((cert, index) => `
+                    <div class="certificate-card fade-in" style="transition-delay: ${index * 0.08}s">
+                        <div class="certificate-icon">${issuerIcons[cert.issuer] || '📜'}</div>
+                        <h4 class="certificate-title">${cert.title}</h4>
+                        <p class="certificate-issuer">${cert.issuer}</p>
+                        <p class="certificate-date">${cert.date || ''}</p>
+                        ${cert.credentialId ? `<p class="certificate-id">ID: ${cert.credentialId}</p>` : ''}
+                        ${cert.credentialUrl && cert.credentialUrl !== '#' ? `
+                            <a href="${cert.credentialUrl}" class="certificate-link" target="_blank" rel="noopener noreferrer">View Credential →</a>
+                        ` : ''}
+                    </div>
+                `).join('')}
+            </div>
         </div>
     `).join('');
 
@@ -315,7 +425,7 @@ function renderEducation(educationList) {
 // ==========================================
 function initTypewriter() {
     const titles = [
-        'Java Full Stack Developer',
+        'Cloud Engineer',
         'Backend Developer',
         'Problem Solver'
     ];

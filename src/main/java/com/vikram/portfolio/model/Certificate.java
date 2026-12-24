@@ -20,6 +20,10 @@ public class Certificate {
 
     private String imageUrl;
 
+    private String category;
+
+    private String credentialId;
+
     // Constructors
     public Certificate() {}
 
@@ -29,6 +33,17 @@ public class Certificate {
         this.date = date;
         this.credentialUrl = credentialUrl;
         this.imageUrl = imageUrl;
+    }
+
+    public Certificate(String title, String issuer, String date, String credentialUrl, String imageUrl,
+                       String category, String credentialId) {
+        this.title = title;
+        this.issuer = issuer;
+        this.date = date;
+        this.credentialUrl = credentialUrl;
+        this.imageUrl = imageUrl;
+        this.category = category;
+        this.credentialId = credentialId;
     }
 
     // Getters and Setters
@@ -49,4 +64,10 @@ public class Certificate {
 
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+
+    public String getCredentialId() { return credentialId; }
+    public void setCredentialId(String credentialId) { this.credentialId = credentialId; }
 }

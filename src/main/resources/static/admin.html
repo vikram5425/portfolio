@@ -32,6 +32,7 @@
                 <button class="admin-tab" data-tab="certificates">📜 Certificates</button>
                 <button class="admin-tab" data-tab="education">🎓 Education</button>
                 <button class="admin-tab" data-tab="profile">👤 Profile</button>
+                <button class="admin-tab" data-tab="about">ℹ️ About</button>
                 <button class="admin-tab" data-tab="contacts">📧 Messages</button>
             </div>
 
@@ -168,11 +169,16 @@
                                     <label>Type</label>
                                     <select id="experience-type" required>
                                         <option value="Internship">Internship</option>
+                                        <option value="Field Project">Field Project</option>
                                         <option value="Full-time">Full-time</option>
                                         <option value="Part-time">Part-time</option>
                                         <option value="Freelance">Freelance</option>
                                     </select>
                                 </div>
+                            </div>
+                            <div class="form-group-admin">
+                                <label>Certificate URL (optional)</label>
+                                <input type="text" id="experience-certificateUrl" placeholder="https://drive.google.com/...">
                             </div>
                             <div class="form-group-admin">
                                 <label>Responsibilities (pipe | separated)</label>
@@ -215,12 +221,27 @@
                             </div>
                             <div class="form-row">
                                 <div class="form-group-admin">
+                                    <label>Category</label>
+                                    <select id="certificate-category" required>
+                                        <option value="Cloud & AI">Cloud &amp; AI</option>
+                                        <option value="Backend, Databases & Core Tech">Backend, Databases &amp; Core Tech</option>
+                                        <option value="Internships">Internships</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group-admin">
+                                    <label>Credential ID (optional)</label>
+                                    <input type="text" id="certificate-credentialId" placeholder="e.g., 102415081OCI25FNDCFA">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group-admin">
                                     <label>Date</label>
-                                    <input type="text" id="certificate-date">
+                                    <input type="text" id="certificate-date" placeholder="e.g., Feb 2026">
                                 </div>
                                 <div class="form-group-admin">
                                     <label>Credential URL</label>
-                                    <input type="text" id="certificate-credentialUrl">
+                                    <input type="text" id="certificate-credentialUrl" placeholder="https://...">
                                 </div>
                             </div>
                             <div class="form-actions">
@@ -232,7 +253,7 @@
                     <div class="data-table-wrapper">
                         <table class="data-table">
                             <thead>
-                                <tr><th>Title</th><th>Issuer</th><th>Date</th><th>Actions</th></tr>
+                                <tr><th>Title</th><th>Category</th><th>Issuer</th><th>Date</th><th>Actions</th></tr>
                             </thead>
                             <tbody id="certificates-table-body"></tbody>
                         </table>
@@ -336,6 +357,59 @@
                             </div>
                             <div class="form-actions">
                                 <button type="submit" class="btn btn-primary btn-sm">Update Profile</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- About Tab -->
+                <div class="tab-panel" id="tab-about">
+                    <div class="panel-header">
+                        <h2>Manage About</h2>
+                    </div>
+                    <div class="form-container" style="display:block">
+                        <form id="aboutForm" onsubmit="saveAbout(event)">
+                            <input type="hidden" id="about-id">
+                            <div class="form-row">
+                                <div class="form-group-admin">
+                                    <label for="about-subtitle">Section Subtitle</label>
+                                    <input type="text" id="about-subtitle" maxlength="255" placeholder="Cloud Computing & Engineering" required>
+                                </div>
+                                <div class="form-group-admin">
+                                    <label for="about-heading">Section Heading</label>
+                                    <input type="text" id="about-heading" maxlength="255" placeholder="About Me" required>
+                                </div>
+                            </div>
+                            <div class="form-group-admin">
+                                <label for="about-firstParagraph">First Paragraph</label>
+                                <textarea id="about-firstParagraph" rows="4" maxlength="2000" required></textarea>
+                            </div>
+                            <div class="form-group-admin">
+                                <label for="about-secondParagraph">Second Paragraph</label>
+                                <textarea id="about-secondParagraph" rows="4" maxlength="2000" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group-admin">
+                                    <label for="about-name">Name</label>
+                                    <input type="text" id="about-name" maxlength="255" required>
+                                </div>
+                                <div class="form-group-admin">
+                                    <label for="about-email">Email</label>
+                                    <input type="email" id="about-email" maxlength="255" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group-admin">
+                                    <label for="about-location">Location</label>
+                                    <input type="text" id="about-location" maxlength="255" required>
+                                </div>
+                                <div class="form-group-admin">
+                                    <label for="about-availabilityStatus">Availability Status</label>
+                                    <input type="text" id="about-availabilityStatus" maxlength="255" placeholder="Open to Work" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-sm" id="about-save-btn">Save Changes</button>
                             </div>
                         </form>
                     </div>

@@ -21,6 +21,8 @@ public class Experience {
 
     private String type; // Internship, Full-time, Part-time
 
+    private String certificateUrl;
+
     // Constructors
     public Experience() {}
 
@@ -30,6 +32,15 @@ public class Experience {
         this.duration = duration;
         this.responsibilities = responsibilities;
         this.type = type;
+    }
+
+    public Experience(String title, String company, String duration, String responsibilities, String type, String certificateUrl) {
+        this.title = title;
+        this.company = company;
+        this.duration = duration;
+        this.responsibilities = responsibilities;
+        this.type = type;
+        this.certificateUrl = certificateUrl;
     }
 
     // Getters and Setters
@@ -50,4 +61,7 @@ public class Experience {
 
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
+
+    public String getCertificateUrl() { return certificateUrl; }
+    public void setCertificateUrl(String certificateUrl) { this.certificateUrl = certificateUrl; }
 }

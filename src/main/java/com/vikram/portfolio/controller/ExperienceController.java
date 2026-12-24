@@ -42,6 +42,7 @@ public class ExperienceController {
                     exp.setDuration(details.getDuration());
                     exp.setResponsibilities(details.getResponsibilities());
                     exp.setType(details.getType());
+                    exp.setCertificateUrl(details.getCertificateUrl());
                     return ResponseEntity.ok(experienceRepository.save(exp));
                 })
                 .orElse(ResponseEntity.notFound().build());
