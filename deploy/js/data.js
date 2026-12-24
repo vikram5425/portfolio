@@ -11,7 +11,7 @@ const PORTFOLIO_DATA = {
     // ==========================================
     profile: {
         name: 'Vikram S',
-        title: 'Cloud Engineer',
+        title: 'Cloud Computing Enthusiast',
         bio: "Hi, I'm Vikram! 👋 I'm passionate about cloud computing and building reliable, scalable infrastructure solutions. I have hands-on experience with AWS services, including EC2, S3, IAM, and VPC, along with Linux fundamentals. I enjoy exploring cloud technologies, deploying applications, understanding infrastructure, and solving real-world technical challenges. I'm continuously developing my skills in cloud computing and infrastructure management.",
         imageUrl: '',
         email: 'vikramsaravanan12345@gmail.com',
@@ -51,21 +51,36 @@ const PORTFOLIO_DATA = {
     // Skills
     // ==========================================
     skills: [
-        // Frontend
-        { id: 1, name: 'HTML', category: 'Frontend', proficiency: 90, icon: '🌐' },
-        { id: 2, name: 'CSS', category: 'Frontend', proficiency: 85, icon: '🎨' },
-        { id: 3, name: 'JavaScript', category: 'Frontend', proficiency: 80, icon: '⚡' },
-        { id: 4, name: 'Bootstrap', category: 'Frontend', proficiency: 75, icon: '📱' },
+        // Cloud & Infrastructure
+        { id: 1, name: 'AWS EC2', category: 'Cloud & Infrastructure', proficiency: 75, icon: '🖥️' },
+        { id: 2, name: 'AWS S3', category: 'Cloud & Infrastructure', proficiency: 78, icon: '🪣' },
+        { id: 3, name: 'AWS IAM', category: 'Cloud & Infrastructure', proficiency: 72, icon: '🔐' },
+        { id: 4, name: 'AWS VPC', category: 'Cloud & Infrastructure', proficiency: 70, icon: '🌐' },
         // Backend
         { id: 5, name: 'Java', category: 'Backend', proficiency: 92, icon: '☕' },
         { id: 6, name: 'Spring Boot', category: 'Backend', proficiency: 85, icon: '🍃' },
+        { id: 7, name: 'Hibernate', category: 'Backend', proficiency: 80, icon: '🔄' },
+        { id: 8, name: 'JPA', category: 'Backend', proficiency: 80, icon: '📦' },
         // Database
-        { id: 7, name: 'SQL', category: 'Database', proficiency: 90, icon: '📊' },
-        // Tools
-        { id: 8, name: 'Git', category: 'Tools', proficiency: 85, icon: '🔀' },
-        { id: 9, name: 'VS Code', category: 'Tools', proficiency: 90, icon: '💻' },
-        { id: 10, name: 'Eclipse', category: 'Tools', proficiency: 82, icon: '🌑' },
-        { id: 11, name: 'cursor', category: 'Tools', proficiency: 80, icon: '🧠' }
+        { id: 9, name: 'MySQL', category: 'Database', proficiency: 88, icon: '🗄️' },
+        { id: 10, name: 'SQL', category: 'Database', proficiency: 90, icon: '📊' },
+        { id: 11, name: 'PostgreSQL', category: 'Database', proficiency: 75, icon: '🐘' },
+        // Operating Systems & Networking
+        { id: 12, name: 'Linux', category: 'Operating Systems & Networking', proficiency: 75, icon: '🐧' },
+        { id: 13, name: 'Computer Networking', category: 'Operating Systems & Networking', proficiency: 72, icon: '🔌' },
+        { id: 14, name: 'Apache', category: 'Operating Systems & Networking', proficiency: 65, icon: '🪶' },
+        // Frontend
+        { id: 15, name: 'HTML', category: 'Frontend', proficiency: 90, icon: '🌐' },
+        { id: 16, name: 'CSS', category: 'Frontend', proficiency: 85, icon: '🎨' },
+        { id: 17, name: 'JavaScript', category: 'Frontend', proficiency: 80, icon: '⚡' },
+        { id: 18, name: 'Bootstrap', category: 'Frontend', proficiency: 75, icon: '📱' },
+        // Tools & Technologies
+        { id: 19, name: 'Git', category: 'Tools & Technologies', proficiency: 85, icon: '🔀' },
+        { id: 20, name: 'GitHub', category: 'Tools & Technologies', proficiency: 88, icon: '🐙' },
+        { id: 21, name: 'Maven', category: 'Tools & Technologies', proficiency: 75, icon: '📦' },
+        { id: 22, name: 'VS Code', category: 'Tools & Technologies', proficiency: 90, icon: '💻' },
+        { id: 23, name: 'Eclipse', category: 'Tools & Technologies', proficiency: 82, icon: '🌑' },
+        { id: 24, name: 'cursor', category: 'Tools & Technologies', proficiency: 80, icon: '🧠' }
     ],
 
     // ==========================================

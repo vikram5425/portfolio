@@ -714,11 +714,15 @@ img { max-width: 100%; display: block; }
 
 .skills-categories {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
 }
 
 .skill-category {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
@@ -742,12 +746,37 @@ img { max-width: 100%; display: block; }
 .skill-category-icon {
     width: 44px;
     height: 44px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-md);
     background: var(--gradient-primary);
     font-size: 1.3rem;
+}
+
+.skill-icon-cloud {
+    background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+}
+
+.skill-icon-backend {
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+}
+
+.skill-icon-database {
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+}
+
+.skill-icon-os {
+    background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-cyan) 100%);
+}
+
+.skill-icon-frontend {
+    background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-orange) 100%);
+}
+
+.skill-icon-tools {
+    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-blue) 100%);
 }
 
 .skill-category-title {
@@ -1028,15 +1057,20 @@ img { max-width: 100%; display: block; }
    ========================================== */
 .certificates-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
+    align-items: stretch;
 }
 
 .certificate-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    padding: 28px;
+    padding: 28px 24px;
     text-align: center;
     transition: all var(--transition-base);
     backdrop-filter: blur(10px);
@@ -1063,6 +1097,7 @@ img { max-width: 100%; display: block; }
 .certificate-icon {
     width: 60px;
     height: 60px;
+    flex-shrink: 0;
     margin: 0 auto 16px;
     display: flex;
     align-items: center;
@@ -1076,6 +1111,7 @@ img { max-width: 100%; display: block; }
     font-family: var(--font-heading);
     font-size: 1.05rem;
     font-weight: 600;
+    line-height: 1.4;
     margin-bottom: 8px;
 }
 
@@ -1091,9 +1127,13 @@ img { max-width: 100%; display: block; }
     font-size: 0.8rem;
 }
 
+.certificate-actions {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
 .certificate-link {
     display: inline-block;
-    margin-top: 16px;
     color: var(--accent-cyan);
     font-size: 0.85rem;
     font-weight: 500;
@@ -1108,25 +1148,8 @@ img { max-width: 100%; display: block; }
     border-color: var(--accent-cyan);
 }
 
-.certificate-group {
-    margin-bottom: 40px;
-}
-
-.certificate-group:last-child {
-    margin-bottom: 0;
-}
-
-.certificate-group-title {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 20px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.timeline-content .certificate-link {
+    margin-top: 16px;
 }
 
 .certificate-id {
@@ -1600,6 +1623,8 @@ img { max-width: 100%; display: block; }
 
     .nav-links.active { right: 0; }
     .nav-toggle { display: flex; }
+
+    .certificates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
@@ -1618,6 +1643,10 @@ img { max-width: 100%; display: block; }
     .language-bar-item { grid-template-columns: 90px 1fr 40px; }
 
     .hero-buttons { flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 640px) {
+    .certificates-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {

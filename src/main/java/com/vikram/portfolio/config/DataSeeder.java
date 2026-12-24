@@ -32,9 +32,9 @@ import java.util.concurrent.Executors;
 
 /**
  * Seeds initial portfolio data asynchronously after ApplicationReadyEvent.
- * Idempotent: skips populated tables and, for certificates, inserts only missing
- * entries (without overwriting populated fields or deleting existing rows) to
- * prevent duplicates and preserve admin-managed records.
+ * Idempotent: skips populated tables and, for skills and certificates, inserts
+ * only missing entries (without overwriting populated fields or deleting existing
+ * rows) to prevent duplicates and preserve admin-managed records.
  * Non-blocking: executes on a background daemon executor so container startup
  * and health checks complete immediately without timeouts.
  */
@@ -130,8 +130,8 @@ public class DataSeeder {
         if (profileRepository.count() == 0) {
             Profile profile = new Profile(
                 "Vikram S",
-                "Java Full Stack Developer",
-                "Hi, I'm Vikram, a passionate Java Full Stack Developer specializing in Java, Spring Boot, Hibernate, JPA, SQL, and Web Technologies. I enjoy building scalable applications and solving real-world problems through code.",
+                "Cloud Computing Enthusiast",
+                "Hi, I'm Vikram! 👋 I'm passionate about cloud computing and building reliable, scalable infrastructure solutions. I have hands-on experience with AWS services, including EC2, S3, IAM, and VPC, along with Linux fundamentals. I enjoy exploring cloud technologies, deploying applications, understanding infrastructure, and solving real-world technical challenges. I'm continuously developing my skills in cloud computing and infrastructure management.",
                 "",
                 "vikramsaravanan12345@gmail.com",
                 "+91 8754062289",
@@ -194,36 +194,69 @@ public class DataSeeder {
         }
     }
 
-    private void seedSkills() {
-        if (skillRepository.count() == 0) {
-            List<Skill> skills = List.of(
-                // Frontend
-                new Skill("HTML", "Frontend", 90, "🌐"),
-                new Skill("CSS", "Frontend", 70, "🎨"),
-                new Skill("JavaScript", "Frontend", 50, "⚡"),
-                new Skill("Bootstrap", "Frontend", 45, "📱"),
+    void seedSkills() {
+        List<Skill> seedSkills = List.of(
+            // Cloud & Infrastructure
+            new Skill("AWS EC2", "Cloud & Infrastructure", 75, "🖥️"),
+            new Skill("AWS S3", "Cloud & Infrastructure", 78, "🪣"),
+            new Skill("AWS IAM", "Cloud & Infrastructure", 72, "🔐"),
+            new Skill("AWS VPC", "Cloud & Infrastructure", 70, "🌐"),
 
-                // Backend
-                new Skill("Java", "Backend", 92, "☕"),
-                new Skill("Spring Boot", "Backend", 85, "🍃"),
-                new Skill("Hibernate", "Backend", 80, "🔄"),
-                new Skill("JPA", "Backend", 80, "📦"),
+            // Backend
+            new Skill("Java", "Backend", 92, "☕"),
+            new Skill("Spring Boot", "Backend", 85, "🍃"),
+            new Skill("Hibernate", "Backend", 80, "🔄"),
+            new Skill("JPA", "Backend", 80, "📦"),
 
-                // Database
-                new Skill("MySQL", "Database", 88, "🗄️"),
-                new Skill("SQL", "Database", 90, "📊"),
+            // Database
+            new Skill("MySQL", "Database", 88, "🗄️"),
+            new Skill("SQL", "Database", 90, "📊"),
+            new Skill("PostgreSQL", "Database", 75, "🐘"),
 
-                // Tools
-                new Skill("Git", "Tools", 85, "🔀"),
-                new Skill("GitHub", "Tools", 88, "🐙"),
-                new Skill("VS Code", "Tools", 90, "💻"),
-                new Skill("Eclipse", "Tools", 82, "🌑"),
-                new Skill("IntelliJ IDEA", "Tools", 80, "🧠")
-            );
-            skillRepository.saveAll(skills);
-            log.info("Seeded initial skills data ({} records).", skills.size());
+            // Operating Systems & Networking
+            new Skill("Linux", "Operating Systems & Networking", 75, "🐧"),
+            new Skill("Computer Networking", "Operating Systems & Networking", 72, "🔌"),
+            new Skill("Apache", "Operating Systems & Networking", 65, "🪶"),
+
+            // Frontend
+            new Skill("HTML", "Frontend", 90, "🌐"),
+            new Skill("CSS", "Frontend", 70, "🎨"),
+            new Skill("JavaScript", "Frontend", 50, "⚡"),
+            new Skill("Bootstrap", "Frontend", 45, "📱"),
+
+            // Tools & Technologies
+            new Skill("Git", "Tools & Technologies", 85, "🔀"),
+            new Skill("GitHub", "Tools & Technologies", 88, "🐙"),
+            new Skill("Maven", "Tools & Technologies", 75, "📦"),
+            new Skill("VS Code", "Tools & Technologies", 90, "💻")
+        );
+
+        List<Skill> existingSkills = skillRepository.findAll();
+        Set<String> existingNames = new HashSet<>();
+        for (Skill existing : existingSkills) {
+            String normName = normalizeTitle(existing.getName());
+            if (!normName.isEmpty()) {
+                existingNames.add(normName);
+            }
+        }
+
+        List<Skill> toInsert = new ArrayList<>();
+        for (Skill seed : seedSkills) {
+            String normName = normalizeTitle(seed.getName());
+            if (normName.isEmpty() || existingNames.contains(normName)) {
+                continue;
+            }
+            toInsert.add(seed);
+            existingNames.add(normName);
+        }
+
+        if (!toInsert.isEmpty()) {
+            skillRepository.saveAll(toInsert);
+            log.info("Seeded {} missing skill(s) (existing before seed: {}).",
+                    toInsert.size(), existingSkills.size());
         } else {
-            log.info("Skills table already contains data; skipping seeding.");
+            log.info("All {} seeded skills already exist; no new skills inserted.",
+                    seedSkills.size());
         }
     }
 

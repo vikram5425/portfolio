@@ -14,8 +14,8 @@
 -- Profile
 INSERT INTO profile (name, title, bio, image_url, email, phone, github, linkedin, resume_url) VALUES (
     'Vikram S',
-    'Java Full Stack Developer',
-    'Hi, I''m Vikram, a passionate Java Full Stack Developer specializing in Java, Spring Boot, Hibernate, JPA, SQL, and Web Technologies. I enjoy building scalable applications and solving real-world problems through code.',
+    'Cloud Computing Enthusiast',
+    'Hi, I''m Vikram! 👋 I''m passionate about cloud computing and building reliable, scalable infrastructure solutions. I have hands-on experience with AWS services, including EC2, S3, IAM, and VPC, along with Linux fundamentals. I enjoy exploring cloud technologies, deploying applications, understanding infrastructure, and solving real-world technical challenges. I''m continuously developing my skills in cloud computing and infrastructure management.',
     '',
     'vikramsaravanan12345@gmail.com',
     '+91 8754062289',
@@ -57,11 +57,11 @@ INSERT INTO projects (title, description, tech_stack, features, image_url, live_
     'https://github.com/vikram/grade-management-system'
 );
 
--- Skills - Frontend
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('HTML', 'Frontend', 90, '🌐');
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('CSS', 'Frontend', 70, '🎨');
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('JavaScript', 'Frontend', 50, '⚡');
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('Bootstrap', 'Frontend', 45, '📱');
+-- Skills - Cloud & Infrastructure
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('AWS EC2', 'Cloud & Infrastructure', 75, '🖥️');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('AWS S3', 'Cloud & Infrastructure', 78, '🪣');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('AWS IAM', 'Cloud & Infrastructure', 72, '🔐');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('AWS VPC', 'Cloud & Infrastructure', 70, '🌐');
 
 -- Skills - Backend
 INSERT INTO skills (name, category, proficiency, icon) VALUES ('Java', 'Backend', 92, '☕');
@@ -72,13 +72,24 @@ INSERT INTO skills (name, category, proficiency, icon) VALUES ('JPA', 'Backend',
 -- Skills - Database
 INSERT INTO skills (name, category, proficiency, icon) VALUES ('MySQL', 'Database', 88, '🗄️');
 INSERT INTO skills (name, category, proficiency, icon) VALUES ('SQL', 'Database', 90, '📊');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('PostgreSQL', 'Database', 75, '🐘');
 
--- Skills - Tools
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('Git', 'Tools', 85, '🔀');
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('GitHub', 'Tools', 88, '🐙');
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('VS Code', 'Tools', 90, '💻');
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('Eclipse', 'Tools', 82, '🌑');
-INSERT INTO skills (name, category, proficiency, icon) VALUES ('IntelliJ IDEA', 'Tools', 80, '🧠');
+-- Skills - Operating Systems & Networking
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('Linux', 'Operating Systems & Networking', 75, '🐧');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('Computer Networking', 'Operating Systems & Networking', 72, '🔌');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('Apache', 'Operating Systems & Networking', 65, '🪶');
+
+-- Skills - Frontend
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('HTML', 'Frontend', 90, '🌐');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('CSS', 'Frontend', 70, '🎨');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('JavaScript', 'Frontend', 50, '⚡');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('Bootstrap', 'Frontend', 45, '📱');
+
+-- Skills - Tools & Technologies
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('Git', 'Tools & Technologies', 85, '🔀');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('GitHub', 'Tools & Technologies', 88, '🐙');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('Maven', 'Tools & Technologies', 75, '📦');
+INSERT INTO skills (name, category, proficiency, icon) VALUES ('VS Code', 'Tools & Technologies', 90, '💻');
 
 -- Experience
 INSERT INTO experiences (title, company, duration, responsibilities, type, certificate_url) VALUES (

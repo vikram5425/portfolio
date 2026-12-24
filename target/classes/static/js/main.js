@@ -231,27 +231,47 @@ function renderSkills(skills) {
     if (!container) return;
 
     const categories = {};
-    const categoryIcons = {
-        'Frontend': '🌐',
-        'Backend': '⚙️',
-        'Database': '🗄️',
-        'Tools': '🛠️'
+    const categoryMeta = {
+        'Cloud & Infrastructure': { icon: '☁️', gradientClass: 'skill-icon-cloud' },
+        'Backend': { icon: '⚙️', gradientClass: 'skill-icon-backend' },
+        'Database': { icon: '🗄️', gradientClass: 'skill-icon-database' },
+        'Operating Systems & Networking': { icon: '🐧', gradientClass: 'skill-icon-os' },
+        'Frontend': { icon: '🌐', gradientClass: 'skill-icon-frontend' },
+        'Tools & Technologies': { icon: '🛠️', gradientClass: 'skill-icon-tools' }
     };
-    const categoryOrder = ['Frontend', 'Backend', 'Database', 'Tools'];
+    const categoryAliases = {
+        'Tools': 'Tools & Technologies'
+    };
+    const categoryOrder = [
+        'Cloud & Infrastructure',
+        'Backend',
+        'Database',
+        'Operating Systems & Networking',
+        'Frontend',
+        'Tools & Technologies'
+    ];
 
     skills.forEach(skill => {
-        if (!categories[skill.category]) {
-            categories[skill.category] = [];
+        const rawCategory = skill.category && skill.category.trim() ? skill.category.trim() : 'Tools & Technologies';
+        const displayCategory = categoryAliases[rawCategory] || rawCategory;
+        if (!categories[displayCategory]) {
+            categories[displayCategory] = [];
         }
-        categories[skill.category].push(skill);
+        categories[displayCategory].push(skill);
     });
 
-    container.innerHTML = categoryOrder
-        .filter(cat => categories[cat])
-        .map((category, index) => `
-            <div class="skill-category fade-in" style="transition-delay: ${index * 0.15}s">
+    const orderedCategories = [
+        ...categoryOrder.filter(cat => categories[cat] && categories[cat].length),
+        ...Object.keys(categories).filter(cat => !categoryOrder.includes(cat))
+    ];
+
+    container.innerHTML = orderedCategories
+        .map((category, index) => {
+            const meta = categoryMeta[category] || { icon: '📦', gradientClass: '' };
+            return `
+            <div class="skill-category fade-in" style="transition-delay: ${(index % 2) * 0.1}s">
                 <div class="skill-category-header">
-                    <div class="skill-category-icon">${categoryIcons[category] || '📦'}</div>
+                    <div class="skill-category-icon ${meta.gradientClass}">${meta.icon}</div>
                     <h3 class="skill-category-title">${category}</h3>
                 </div>
                 <div class="skill-items">
@@ -268,7 +288,8 @@ function renderSkills(skills) {
                     `).join('')}
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
 
     initScrollAnimations();
 }
@@ -330,46 +351,27 @@ function renderCertificates(certificates) {
         'Tech Company': '💼'
     };
 
-    const categoryIcons = {
-        'Cloud & AI': '☁️',
-        'Backend, Databases & Core Tech': '⚙️',
-        'Internships': '💼',
-        'Other': '📜'
-    };
-
-    const groupOrder = ['Cloud & AI', 'Backend, Databases & Core Tech', 'Internships', 'Other'];
-    const grouped = {};
-
-    certificates.forEach(cert => {
-        const category = cert.category && cert.category.trim() ? cert.category.trim() : 'Other';
-        if (!grouped[category]) grouped[category] = [];
-        grouped[category].push(cert);
+    const categoryOrder = ['Cloud & AI', 'Backend, Databases & Core Tech', 'Internships', 'Other'];
+    const ordered = [...certificates].sort((a, b) => {
+        const catA = a.category && a.category.trim() ? a.category.trim() : 'Other';
+        const catB = b.category && b.category.trim() ? b.category.trim() : 'Other';
+        const idxA = categoryOrder.indexOf(catA);
+        const idxB = categoryOrder.indexOf(catB);
+        return (idxA === -1 ? categoryOrder.length : idxA) - (idxB === -1 ? categoryOrder.length : idxB);
     });
 
-    const orderedCategories = [
-        ...groupOrder.filter(cat => grouped[cat] && grouped[cat].length),
-        ...Object.keys(grouped).filter(cat => !groupOrder.includes(cat))
-    ];
-
-    container.innerHTML = orderedCategories.map(category => `
-        <div class="certificate-group">
-            <h3 class="certificate-group-title">
-                <span>${categoryIcons[category] || '📜'}</span> ${category}
-            </h3>
-            <div class="certificates-grid">
-                ${grouped[category].map((cert, index) => `
-                    <div class="certificate-card fade-in" style="transition-delay: ${index * 0.08}s">
-                        <div class="certificate-icon">${issuerIcons[cert.issuer] || '📜'}</div>
-                        <h4 class="certificate-title">${cert.title}</h4>
-                        <p class="certificate-issuer">${cert.issuer}</p>
-                        <p class="certificate-date">${cert.date || ''}</p>
-                        ${cert.credentialId ? `<p class="certificate-id">ID: ${cert.credentialId}</p>` : ''}
-                        ${cert.credentialUrl && cert.credentialUrl !== '#' ? `
-                            <a href="${cert.credentialUrl}" class="certificate-link" target="_blank" rel="noopener noreferrer">View Credential →</a>
-                        ` : ''}
-                    </div>
-                `).join('')}
-            </div>
+    container.innerHTML = ordered.map((cert, index) => `
+        <div class="certificate-card fade-in" style="transition-delay: ${(index % 3) * 0.08}s">
+            <div class="certificate-icon">${issuerIcons[cert.issuer] || '📜'}</div>
+            <h3 class="certificate-title">${cert.title}</h3>
+            <p class="certificate-issuer">${cert.issuer}</p>
+            <p class="certificate-date">${cert.date || ''}</p>
+            ${cert.credentialId ? `<p class="certificate-id">ID: ${cert.credentialId}</p>` : ''}
+            ${cert.credentialUrl && cert.credentialUrl !== '#' ? `
+                <div class="certificate-actions">
+                    <a href="${cert.credentialUrl}" class="certificate-link" target="_blank" rel="noopener noreferrer">View Credential →</a>
+                </div>
+            ` : ''}
         </div>
     `).join('');
 
@@ -425,9 +427,10 @@ function renderEducation(educationList) {
 // ==========================================
 function initTypewriter() {
     const titles = [
-        'Cloud Engineer',
-        'Backend Developer',
-        'Problem Solver'
+        'Cloud Computing Enthusiast',
+        'AWS Cloud Learner',
+        'Cloud Engineer Aspirant',
+        'Java Developer'
     ];
     let titleIndex = 0;
     let charIndex = 0;
