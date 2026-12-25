@@ -74,7 +74,6 @@ function renderProfile(profile) {
     const socialLinks = {
         'heroGithub': profile.github,
         'heroLinkedin': profile.linkedin,
-        'heroEmail': profile.email ? `mailto:${profile.email}` : null,
         'footerGithub': profile.github,
         'footerLinkedin': profile.linkedin,
     };
